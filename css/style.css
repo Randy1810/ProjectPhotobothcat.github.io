@@ -56,7 +56,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25;box-shadow:none}}
 .ch{display:inline-block;white-space:pre;animation:drop .8s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes drop{from{transform:translateY(-70px) rotate(-10deg);opacity:0}}
-.fl{position:fixed;bottom:-30px;color:var(--accent);opacity:0;pointer-events:none;z-index:1;animation:rise linear infinite}
+.fl{position:absolute;bottom:-30px;color:var(--accent);opacity:0;pointer-events:none;z-index:1;animation:rise linear infinite}
 @keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}90%{opacity:.4}100%{transform:translateY(-112vh) rotate(300deg);opacity:0}}
 .rec{position:absolute;top:14px;left:16px;z-index:2;font-weight:600;font-size:.8rem;color:#fff;background:rgba(0,0,0,.5);padding:3px 11px 3px 24px;border-radius:99px}
 .rec::before{content:'';position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#ff3b3b;animation:blink 1s infinite}
@@ -92,107 +92,16 @@ button.primary:not(:disabled){animation:pulse 2s infinite}
 .gallery .booth,.gallery header p{display:none}
 
 /* awan, bintang jatuh, kucing */
-#sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:paint}
 .cl{position:absolute;left:0;animation:drift linear infinite}
 .cl svg{display:block;width:100%;height:auto;animation:cbob 7s ease-in-out infinite alternate}
 @keyframes cbob{to{transform:translateY(8px)}}
 @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(125vw)}}
-.shoot{position:fixed;z-index:3;width:var(--len,150px);height:2px;pointer-events:none;border-radius:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));opacity:0;animation:shoot 1.4s ease-out forwards}
+.shoot{position:absolute;z-index:3;width:var(--len,150px);height:2px;pointer-events:none;border-radius:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));opacity:0;animation:shoot 1.4s ease-out forwards}
 .shoot::after{content:'';position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,230,160,.9)}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(var(--a))}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--a))}}
 .booth>section{position:relative}
-.cat{position:absolute;z-index:3;cursor:pointer;line-height:0}
-.cat svg{overflow:visible}
-.tail{transform-origin:58px 78px;animation:wag 2.4s ease-in-out infinite}
-@keyframes wag{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
-.eye{transform-box:fill-box;transform-origin:center;animation:bl 5s infinite}
-@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-.cat.hop{animation:hop .6s}
-@keyframes hop{30%{transform:translateY(-24px)}60%{transform:translateY(0)}80%{transform:translateY(-8px)}}
-.catA{right:26px;top:-84px}
-.catB{left:44px;top:-84px}
-.catD{right:56px;top:-38px;cursor:default;pointer-events:none}
-.zz{position:absolute;left:-4px;top:-6px;color:#ffe08a;font-weight:700;font-size:15px;line-height:1;opacity:0;animation:zz 3s infinite}
-@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(16px,-28px) scale(1.4)}}
-.walk{position:fixed;bottom:2px;left:0;z-index:4;pointer-events:none;width:92px;line-height:0;animation:walk 38s linear infinite}
-.walk svg{animation:bob .3s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(-3px)}}
-@keyframes walk{0%{translate:-110px 0;scale:1 1}48%{translate:calc(100vw + 20px) 0;scale:1 1}50%{translate:calc(100vw + 20px) 0;scale:-1 1}98%{translate:-110px 0;scale:-1 1}100%{translate:-110px 0;scale:1 1}}
-.leg{animation:leg .5s ease-in-out infinite alternate}
-.leg.b{animation-direction:alternate-reverse}
-@keyframes leg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
-.peek{position:fixed;right:9vw;bottom:0;width:70px;height:56px;overflow:hidden;z-index:4;pointer-events:none;line-height:0}
-.peek svg{display:block;animation:peek 12s ease-in-out infinite}
-@keyframes peek{0%,55%{transform:translateY(100%)}62%,82%{transform:translateY(6%)}90%,100%{transform:translateY(100%)}}
-@media(max-width:760px){.catB,.catD,.peek{display:none}.catA{right:10px}.walk{width:64px}}
 @media(prefers-reduced-motion:reduce){.cl,.shoot{display:none}}
-
-/* kucing lebih hidup */
-.head{transform-box:view-box;transform-origin:38px 52px;rotate:var(--hr,0deg);transition:rotate .25s ease-out}
-.eye{translate:var(--ex,0px) var(--ey,0px);transition:translate .15s}
-.eye.lk{animation:bl 5s infinite,look 4s ease-in-out infinite}
-@keyframes look{0%,100%{translate:-2px 0}50%{translate:2px 0}}
-.ear{transform-box:fill-box;transform-origin:50% 100%;animation:twitch 7s infinite}
-.ear.r{animation-delay:3.2s}
-@keyframes twitch{0%,92%,100%{transform:rotate(0)}95%{transform:rotate(-14deg)}97%{transform:rotate(7deg)}}
-.body{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.03,1.05)}}
-.catD svg{transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite}
-.bub{position:absolute;left:50%;bottom:92%;background:#fff;color:#5a0f1f;font:700 13px "DM Sans",system-ui,sans-serif;padding:4px 10px;border-radius:12px;white-space:nowrap;pointer-events:none;line-height:1.2;z-index:9;animation:bub 1.7s ease-out forwards}
-.bub::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#fff}
-@keyframes bub{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}15%{opacity:1;transform:translate(-50%,-4px) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px)}}
-.wt{transform-box:view-box;transform-origin:24px 38px;animation:wag2 .9s ease-in-out infinite alternate}
-@keyframes wag2{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
-.walk.w2{width:62px;bottom:10px;animation:walk2 24s linear infinite -9s}
-.w2 .leg{animation-duration:.33s}
-.w2 svg{animation-duration:.22s}
-@keyframes walk2{0%{translate:calc(100vw + 20px) 0;scale:-1 1}48%{translate:-90px 0;scale:-1 1}50%{translate:-90px 0;scale:1 1}98%{translate:calc(100vw + 20px) 0;scale:1 1}100%{translate:calc(100vw + 20px) 0;scale:-1 1}}
-
-/* kucing interaktif */
-.pet{position:absolute;z-index:8;width:80px;height:90px;line-height:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.pet.fx{position:fixed}
-.pet svg{overflow:visible;display:block;pointer-events:none}
-.pet.hA{right:26px;top:-84px}.pet.hB{left:44px;top:-84px}.pet.hD{right:56px;top:-84px}
-.pet .hp,.pet .an,.pet .ho,.pet .cl,.pet .zz{display:none}
-.pet[data-s=happy] .eyes,.pet[data-s=lie] .eyes{display:none}
-.pet[data-s=happy] .mn,.pet[data-s=held] .mn,.pet[data-s=angry] .mn{display:none}
-.pet[data-s=happy] .hp,.pet[data-s=angry] .an{display:inline}
-.pet[data-s=held] .ho,.pet[data-s=lie] .cl{display:inline}
-.pet[data-s=lie] .zz{display:block}
-.pet .paw{transform-box:fill-box;transform-origin:50% 50%}
-.pet[data-s=happy] svg{animation:joy .6s ease-in-out 3}
-.pet[data-s=happy] .tail{animation-duration:.3s}
-.pet[data-s=angry] svg{animation:shake .1s linear infinite}
-.pet[data-s=angry] .body{animation:none;scale:1.18 1.12}
-.pet[data-s=angry] .tail{stroke-width:15px;animation-duration:.22s}
-.pet[data-s=angry] .eye{fill:#ff4d4d;scale:1 .6}
-.pet[data-s=angry] .ear{rotate:-20deg}
-.pet[data-s=angry] .ear.r{rotate:20deg}
-.pet[data-s=lie] .body{scale:1.45 .62;translate:0 3px}
-.pet[data-s=lie] .head{translate:-16px 24px;rotate:-12deg}
-.pet[data-s=lie] .tail{animation-duration:5s}
-.pet[data-s=lie] .paw{translate:-12px -6px;scale:1.4 .8}
-.pet[data-s=held]{cursor:grabbing;z-index:30;filter:drop-shadow(0 14px 8px rgba(0,0,0,.4))}
-.pet[data-s=held] svg{transform-origin:50% 0;animation:swing 1s ease-in-out infinite alternate}
-.pet[data-s=held] .body{animation:none;transform-origin:50% 0;scale:.84 1.22}
-.pet[data-s=held] .paw{translate:0 8px;animation:dangle .35s ease-in-out infinite alternate}
-.pet[data-s=held] .p2{animation-direction:alternate-reverse}
-.pet[data-s=held] .tail{animation:none;rotate:50deg}
-.pet[data-s=held] .eye{scale:1.3 1.3}
-.head{transition:rotate .25s ease-out,translate .5s ease-out}
-.pet.land svg{animation:land .55s ease-out}
-.pet.st svg{animation:stretch .8s ease-out}
-.pet.hop svg{animation:joy .6s ease-in-out}
-.pet.fall{animation:fall .8s cubic-bezier(.3,0,.8,.5) both}
-@keyframes joy{0%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(-20px) scale(.94,1.1)}50%{transform:translateY(0) scale(1.1,.9)}}
-@keyframes shake{0%{transform:translateX(-2px) rotate(-1.5deg)}50%{transform:translateX(2px) rotate(1.5deg)}100%{transform:translateX(-2px) rotate(-1.5deg)}}
-@keyframes swing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-@keyframes land{0%{transform:translateY(-14px) scale(.9,1.15)}40%{transform:translateY(0) scale(1.18,.82)}70%{transform:scale(.96,1.05)}100%{transform:none}}
-@keyframes stretch{0%{transform:none}40%{transform:scale(.92,1.14)}100%{transform:none}}
-@keyframes dangle{to{transform:translateY(5px)}}
-@keyframes fall{from{translate:0 -85vh;opacity:0}15%{opacity:1}to{translate:0 0;opacity:1}}
-.hrt{position:absolute;color:#ff6f9c;font-size:16px;line-height:1;pointer-events:none;opacity:0;animation:hrt 1.4s ease-out forwards}
-@keyframes hrt{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--hx),-64px) scale(1.2)}}
-.addcat{position:fixed;right:16px;bottom:16px;z-index:12;padding:10px 18px;font-size:.9rem}
-.gallery .addcat{display:none}
-@media(max-width:760px){.pet.hB,.pet.hD,.pet.mx{display:none}.pet.hA{right:10px}}
+#fl{position:fixed;inset:0;overflow:hidden;contain:paint;pointer-events:none;z-index:1}
+#shootbox{position:fixed;inset:0;overflow:hidden;contain:paint;pointer-events:none;z-index:3}
+html{overflow-x:clip}

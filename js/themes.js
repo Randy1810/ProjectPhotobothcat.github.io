@@ -102,4 +102,22 @@ const T=[
  fg(c,W,H,S){catSil(c,200,190,1.05,0);catSil(c,670,330,.95,1);catSil(c,130,H-132,1.15,0);catSil(c,W-150,H-100,1.0,1);
   const r=R(5);for(let i=0;i<18;i++){const x=r()*W,y=150+r()*(H-300),g=c.createRadialGradient(x,y,0,x,y,14);g.addColorStop(0,'rgba(232,255,154,.95)');g.addColorStop(1,'rgba(232,255,154,0)');c.fillStyle=g;dot(c,x,y,14)}}}
 
+,
+{n:'Kucing 1/2',W:980,H:1050,pad:10,rad:14,fc:'#fff',ink:'#9a4a22',dy:1022,halves:[[0,490],[490,490]],
+ S:[[65,130],[65,470],[535,130],[535,470]].map(([x,y],i)=>({x,y,w:380,h:290,r:i%2?1:-1})),
+ bg(c,W,H){grad(c,H,['#ffe9d6','#ffd9bf']);c.fillRect(0,0,W,H);const r=R(61);
+  for(let i=0;i<36;i++){c.save();c.globalAlpha=.1+r()*.1;c.translate(r()*W,r()*H);c.rotate(r()*6.28);paw(c,0,0,16+r()*18,'#b5532a');c.restore()}
+  [[40,'#f09a3e','#ffe2bd','#c9701b','1/2'],[510,'#9aa3b2','#e8ecf2','#6f7888','2/2']].forEach(([x,f,b,st,lb])=>{
+    c.save();c.shadowColor='rgba(120,60,30,.3)';c.shadowBlur=18;c.shadowOffsetY=6;c.fillStyle='#fffaf0';c.beginPath();c.roundRect(x,40,430,940,26);c.fill();c.restore();
+    c.strokeStyle=f;c.lineWidth=3;c.setLineDash([3,9]);c.lineCap='round';c.beginPath();c.roundRect(x+12,52,406,916,18);c.stroke();c.setLineDash([]);
+    c.fillStyle=f;c.textAlign='center';c.font='36px '+HF;c.fillText(lb,x+215,104);paw(c,x+130,88,22,f);paw(c,x+300,88,22,f);
+    paw(c,x+150,440,15,f);paw(c,x+215,449,15,f);paw(c,x+280,440,15,f);
+    yarn(c,x+82,936,22,'#ff8fa3');fish(c,x+340,934,54,'#7fc4d9');catSit(c,x+215,968,1.5,f,b,st)});
+  c.strokeStyle='#b5532a';c.lineWidth=2.5;c.setLineDash([10,10]);c.beginPath();c.moveTo(490,24);c.lineTo(490,H-72);c.stroke();c.setLineDash([]);
+  c.fillStyle='#b5532a';c.font='28px sans-serif';c.fillText('✂',490,H/2)},
+ fg(c,W,H,S){
+  [[0,'#f09a3e'],[2,'#9aa3b2']].forEach(([i,col])=>{const s=S[i];c.save();c.translate(s.x+s.w/2,s.y+s.h/2);c.rotate(s.r*PI/180);c.translate(-s.w/2,-s.h/2);
+    c.fillStyle=col;[[22,36,86],[s.w-22,s.w-36,s.w-86]].forEach(([a,b,d])=>tri(c,a,12,b,-38,d,8));
+    c.fillStyle='#ffb3c1';[[38,44,70],[s.w-38,s.w-44,s.w-70]].forEach(([a,b,d])=>tri(c,a,4,b,-20,d,2));c.restore()});
+  [[1,'#f09a3e'],[3,'#9aa3b2']].forEach(([i,col])=>{const s=S[i];catFace(c,s.x+s.w-8,s.y+s.h-6,24,col)})}}
 ];

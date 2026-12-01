@@ -68,6 +68,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             sess = {
                 "gif": save("gif.gif", d["gif"]),
                 "strip": save("strip.png", d["strip"]),
+                "halves": [save(f"strip-{i+1}.png", h) for i, h in enumerate(d.get("halves", [])[:2])],
                 "photos": [save(f"foto-{i+1}.jpg", p) for i, p in enumerate(d["photos"][:4])],
             }
             with open(os.path.join(folder, "session.json"), "w", encoding="utf-8") as fh:

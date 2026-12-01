@@ -23,12 +23,13 @@ function drawStrip(c,t,imgs,f){
   c.restore();
 }
 function renderStrip(){
-  const t=theme,sc=Math.min(300/t.W,540/t.H);
+  const t=theme,nar=innerWidth<900,sc=Math.min((nar?Math.min(340,innerWidth-48):300)/t.W,(nar?460:540)/t.H);
   cv.width=t.W;cv.height=t.H;cv.style.width=Math.round(t.W*sc)+'px';cv.style.height=Math.round(t.H*sc)+'px';
   drawStrip(cv.getContext('2d'),t,shots,filter);
   const n=shots.filter(s=>s.complete&&s.naturalWidth).length;
   hint.textContent=n>=4?'Selesai! Scan QR di bawah untuk mengambil hasil.':`Foto ${n} dari 4.`;
   refreshOut();
+  if(window.Cats)Cats.snap();
 }
 function addShot(url){const im=new Image();im.onload=renderStrip;im.src=url;shots.push(im);cv.classList.remove("pop");void cv.offsetWidth;cv.classList.add("pop")}
 const thumbCv=[];

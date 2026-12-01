@@ -1,6 +1,6 @@
 # Photo Booth
 
-Web photo booth: 4 foto otomatis, 10 desain strip berornamen, GIF animasi, dan QR untuk mengambil hasil.
+Web photo booth: 4 foto otomatis, 11 desain strip berornamen, GIF animasi, dan QR untuk mengambil hasil.
 
 ## Bahasa & teknologi
 | Bahasa | Dipakai untuk |
@@ -14,15 +14,19 @@ Web photo booth: 4 foto otomatis, 10 desain strip berornamen, GIF animasi, dan Q
 ## Struktur
 ```
 index.html          markup
-css/style.css       gaya & animasi
+css/style.css       gaya dasar, tirai, lampu, awan, kartu hasil
+css/cats.css        rupa, pose, dan animasi kucing
+css/responsive.css  tampilan HP, tablet, dan tombol zoom
 js/config.js        konfigurasi, elemen DOM, deteksi server
 js/ornaments.js     fungsi gambar ornamen
-js/themes.js        10 desain strip (tata letak + ornamen)
+js/themes.js        11 desain strip (tata letak + ornamen)
 js/strip.js         render strip, miniatur, filter
 js/camera.js        kamera, hitung mundur, unggah foto
 js/gif.js           encoder GIF (LZW)
 js/share.js         QR, unggah hasil, halaman hasil, unduh
-js/effects.js       lampu, judul, awan, bintang jatuh, kucing interaktif
+js/effects.js       lampu, judul, awan, bintang jatuh
+js/cats.js          kucing: aktivitas, berantem, klik, seret
+js/zoom.js          tombol perkecil/perbesar tampilan
 js/main.js          penghubung & inisialisasi
 js/vendor/qrcode.js qrcode-generator 1.4.4 (MIT)
 server.py           server lokal
@@ -43,7 +47,16 @@ langsung dengan tombol Unduh.
 ## Menambah desain strip
 Tambahkan satu objek di array `T` pada `js/themes.js`: `W`, `H`, `S` (posisi foto), `bg()`, `fg()`.
 
-## Kucing interaktif
-- Klik kucing: senang -> marah -> berbaring (berulang), masing-masing dengan animasi sendiri.
-- Tahan lalu seret: kucing diangkat (menggantung dan bergoyang), lepas untuk menaruhnya di mana saja.
-- Tombol "+ Kucing" menambah kucing baru. Kucing yang berjalan juga bisa diangkat.
+## Kucing
+- Hanya 3 kucing di awal (tombol "+ Kucing" menambah, maksimal 12).
+- Mereka bergerak sendiri: berjalan, makan, tidur, bersih-bersih, main benang, meregang, dan kadang berantem (awan debu).
+- Klik kucing: senang -> marah -> berbaring (berulang).
+- Tahan lalu seret: kucing diangkat (menggantung), lepas untuk menaruhnya di mana saja. Dekat tepi layar, halaman ikut tergulung.
+- Kucing menempel pada halaman: ikut bergeser saat di-scroll, tanpa berguling.
+
+## Ukuran & HP
+- Tombol "- 100% +" di kanan judul memperkecil/memperbesar tampilan (60% - 150%).
+- Di layar sempit (<= 900px) tata letak menjadi satu kolom; di HP (<= 560px) tombol lebih besar dan hasil tampil 2 kolom.
+
+## Strip 1/2
+Desain "Kucing 1/2" membagi 4 foto menjadi dua setengah strip (foto 1-2 dan foto 3-4), masing-masing berhias kucing dan bisa diunduh terpisah ("Strip 1/2" dan "Strip 2/2").

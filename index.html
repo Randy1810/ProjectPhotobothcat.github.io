@@ -6,11 +6,13 @@
 <title>Photo Booth</title>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cats.css">
+<link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 <div class="drape l"></div><div class="drape r"></div><div id="fl" aria-hidden="true"></div>
 <div class="wrap">
-  <header><h1 id="ttl" aria-label="Photo Booth">Photo Booth</h1><p>4 foto, 1 strip. Tinggal senyum.</p></header>
+  <header><h1 id="ttl" aria-label="Photo Booth">Photo Booth</h1><p>4 foto, 1 strip. Tinggal senyum.</p><div class="zoom" role="group" aria-label="Ukuran tampilan"><button id="zm" aria-label="Perkecil">−</button><span id="zv" aria-live="polite">100%</span><button id="zp" aria-label="Perbesar">+</button></div></header>
   <main class="booth">
     <section>
       <div class="screen">
@@ -26,7 +28,7 @@
       </div>
       <div class="opts">
         <div><h2>Filter</h2><div class="row" id="filters"></div></div>
-        <div><h2>Pilih strip (10 desain, tata letak berbeda)</h2><div class="thumbs" id="thumbs"></div></div>
+        <div><h2>Pilih strip (11 desain, tata letak berbeda)</h2><div class="thumbs" id="thumbs"></div></div>
       </div>
     </section>
     <aside class="side">
@@ -46,6 +48,8 @@
 <script src="js/gif.js"></script>
 <script src="js/share.js"></script>
 <script src="js/effects.js"></script>
+<script src="js/cats.js"></script>
+<script src="js/zoom.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

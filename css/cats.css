@@ -1,0 +1,105 @@
+/* Kucing: rupa, pose, aktivitas, properti, animasi */
+.pet{position:absolute;z-index:8;width:80px;height:90px;line-height:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.pet svg{overflow:visible;display:block;pointer-events:none}
+.pet .sd,.pet .bowl,.pet .yarn,.pet .hp,.pet .an,.pet .ho,.pet .cl,.pet .zz{display:none}
+.eye{transform-box:fill-box;transform-origin:center;translate:var(--ex,0px) var(--ey,0px);transition:translate .15s;animation:bl 5s infinite}
+@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.ear{transform-box:fill-box;transform-origin:50% 100%;animation:twitch 7s infinite}
+.ear.r{animation-delay:3.2s}
+@keyframes twitch{0%,92%,100%{transform:rotate(0)}95%{transform:rotate(-14deg)}97%{transform:rotate(7deg)}}
+.body{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.03,1.05)}}
+.tail{transform-origin:58px 78px;animation:wag 2.4s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
+.head{transform-box:view-box;transform-origin:38px 52px;rotate:var(--hr,0deg);transition:rotate .25s ease-out,translate .5s ease-out}
+.paw{transform-box:fill-box;transform-origin:50% 50%}
+.wt{transform-box:fill-box;transform-origin:100% 100%;animation:wag2 .9s ease-in-out infinite alternate}
+@keyframes wag2{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+.leg{transform-box:fill-box;transform-origin:50% 0;animation:leg .5s ease-in-out infinite alternate}
+.leg.b{animation-direction:alternate-reverse}
+@keyframes leg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.yarn{transform-box:fill-box;transform-origin:center}
+
+/* tampilan per keadaan */
+.pet[data-s=walk] .sd,.pet[data-s=eat] .bowl,.pet[data-s=play] .yarn{display:inline}
+.pet[data-s=walk] .fr{display:none}
+.pet[data-s=walk] svg{scale:var(--dir,1) 1}
+.pet[data-s=happy] .hp,.pet[data-s=angry] .an{display:inline}
+.pet:is([data-s=held]) .ho,.pet:is([data-s=lie],[data-s=sleep],[data-s=groom],[data-s=eat]) .cl{display:inline}
+.pet:is([data-s=lie],[data-s=sleep]) .zz{display:block}
+.pet:is([data-s=happy],[data-s=lie],[data-s=sleep],[data-s=groom],[data-s=eat]) .eyes{display:none}
+.pet:is([data-s=happy],[data-s=held],[data-s=angry]) .mn{display:none}
+
+/* senang */
+.pet[data-s=happy] svg{animation:joy .6s ease-in-out 3}
+.pet[data-s=happy] .tail{animation-duration:.3s}
+/* marah */
+.pet[data-s=angry] svg{animation:shake .1s linear infinite}
+.pet[data-s=angry] .body{animation:none;scale:1.18 1.12}
+.pet[data-s=angry] .tail{stroke-width:15px;animation-duration:.22s}
+.pet[data-s=angry] .eye{fill:#ff4d4d;scale:1 .6}
+.pet[data-s=angry] .ear{rotate:-20deg}
+.pet[data-s=angry] .ear.r{rotate:20deg}
+/* berbaring / tidur */
+.pet:is([data-s=lie],[data-s=sleep]) .body{scale:1.45 .62;translate:0 3px}
+.pet:is([data-s=lie],[data-s=sleep]) .head{translate:-16px 24px;rotate:-12deg}
+.pet:is([data-s=lie],[data-s=sleep]) .tail{animation-duration:5s}
+.pet:is([data-s=lie],[data-s=sleep]) .paw{translate:-12px -6px;scale:1.4 .8}
+/* makan */
+.pet[data-s=eat] .head{animation:munch .45s ease-in-out infinite alternate}
+@keyframes munch{from{translate:0 14px}to{translate:0 19px}}
+.pet[data-s=eat] .tail{animation-duration:1.2s}
+/* bersih-bersih */
+.pet[data-s=groom] .head{rotate:-10deg;translate:2px 3px}
+.pet[data-s=groom] .p2{translate:-6px -30px;rotate:-25deg;animation:lick .45s ease-in-out infinite alternate}
+@keyframes lick{to{translate:-9px -34px;rotate:-5deg}}
+/* main benang */
+.pet[data-s=play] svg{animation:pounce 1.4s ease-in-out infinite}
+.pet[data-s=play] .p1{animation:bat .3s ease-in-out infinite alternate}
+.pet[data-s=play] .tail{animation-duration:.4s}
+.pet[data-s=play] .yarn{animation:yarnroll 1.4s ease-in-out infinite alternate}
+@keyframes pounce{0%,55%{transform:none}68%{transform:translateY(-14px) scale(.96,1.08)}82%{transform:scale(1.08,.92)}100%{transform:none}}
+@keyframes bat{to{translate:6px -10px}}
+@keyframes yarnroll{from{translate:-6px 0;rotate:0deg}to{translate:20px 0;rotate:360deg}}
+/* diangkat */
+.pet[data-s=held]{cursor:grabbing;z-index:30;filter:drop-shadow(0 14px 8px rgba(0,0,0,.4))}
+.pet[data-s=held] svg{transform-origin:50% 0;animation:swing 1s ease-in-out infinite alternate}
+.pet[data-s=held] .body{animation:none;transform-origin:50% 0;scale:.84 1.22}
+.pet[data-s=held] .paw{translate:0 8px;animation:dangle .35s ease-in-out infinite alternate}
+.pet[data-s=held] .p2{animation-direction:alternate-reverse}
+.pet[data-s=held] .tail{animation:none;rotate:50deg}
+.pet[data-s=held] .eye{scale:1.3 1.3}
+/* efek tambahan */
+.pet.land svg{animation:land .55s ease-out}
+.pet.st svg{animation:stretch .8s ease-out}
+.pet.hop svg{animation:joy .6s ease-in-out}
+.pet.fall{animation:fall .8s cubic-bezier(.3,0,.8,.5) both}
+@keyframes joy{0%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(-20px) scale(.94,1.1)}50%{transform:translateY(0) scale(1.1,.9)}}
+@keyframes shake{0%{transform:translateX(-2px) rotate(-1.5deg)}50%{transform:translateX(2px) rotate(1.5deg)}100%{transform:translateX(-2px) rotate(-1.5deg)}}
+@keyframes swing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes land{0%{transform:translateY(-14px) scale(.9,1.15)}40%{transform:translateY(0) scale(1.18,.82)}70%{transform:scale(.96,1.05)}100%{transform:none}}
+@keyframes stretch{0%{transform:none}40%{transform:scale(.92,1.14)}100%{transform:none}}
+@keyframes dangle{to{transform:translateY(5px)}}
+@keyframes fall{from{translate:0 -85vh;opacity:0}15%{opacity:1}to{translate:0 0;opacity:1}}
+
+/* gelembung kata, hati, zzz */
+.bub{position:absolute;left:50%;bottom:92%;background:#fff;color:#5a0f1f;font:700 13px "DM Sans",system-ui,sans-serif;padding:4px 10px;border-radius:12px;white-space:nowrap;pointer-events:none;line-height:1.2;z-index:9;animation:bub 1.7s ease-out forwards}
+.bub::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#fff}
+@keyframes bub{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}15%{opacity:1;transform:translate(-50%,-4px) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px)}}
+.zz{position:absolute;left:-4px;top:-6px;color:#ffe08a;font-weight:700;font-size:15px;line-height:1;opacity:0;animation:zz 3s infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(16px,-28px) scale(1.4)}}
+.hrt{position:absolute;color:#ff6f9c;font-size:16px;line-height:1;pointer-events:none;opacity:0;animation:hrt 1.4s ease-out forwards}
+@keyframes hrt{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--hx),-64px) scale(1.2)}}
+
+/* berantem: awan debu */
+.dust{position:absolute;z-index:9;pointer-events:none;width:110px;height:88px;line-height:0;translate:-50% -50%}
+.dust svg{display:block;overflow:visible;animation:dustshake .1s linear infinite}
+.dust .dsp{transform-box:fill-box;transform-origin:center;animation:dspin .7s linear infinite}
+.dust .lb{transform-box:fill-box;transform-origin:center;animation:limb .18s ease-in-out infinite alternate}
+.dust .lb.b{animation-direction:alternate-reverse}
+@keyframes dustshake{0%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}100%{transform:translate(-2px,1px)}}
+@keyframes dspin{to{transform:rotate(360deg)}}
+@keyframes limb{to{transform:rotate(32deg) translateX(4px)}}
+
+.addcat{position:fixed;right:16px;bottom:16px;z-index:12;padding:10px 18px;font-size:.9rem}
+.gallery .addcat{display:none}

@@ -9,7 +9,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 rd = lambda p: open(os.path.join(ROOT, p), encoding="utf-8").read()
 
 html = rd("index.html")
-html = html.replace('<link rel="stylesheet" href="css/style.css">', "<style>\n" + rd("css/style.css") + "</style>")
+css = re.findall(r'<link rel="stylesheet" href="(css/[^"]+)">', html)
+html = re.sub(r'<link rel="stylesheet" href="css/[^"]+">\n?', "", html)
+html = html.replace("</head>", "<style>\n" + "\n".join(rd(c) for c in css) + "</style>\n</head>")
 scripts = re.findall(r'<script src="js/(?!vendor)([^"]+)"></script>', html)
 html = re.sub(r'<script src="js/(?!vendor)[^"]+"></script>\n?', "", html)
 html = html.replace('<script src="js/vendor/qrcode.js"></script>',
