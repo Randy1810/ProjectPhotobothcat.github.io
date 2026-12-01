@@ -17,6 +17,7 @@ index.html          markup
 css/style.css       gaya dasar, tirai, lampu, awan, kartu hasil
 css/cats.css        rupa, pose, dan animasi kucing
 css/responsive.css  tampilan HP, tablet, dan tombol zoom
+css/fullscreen.css  kamera layar penuh
 js/config.js        konfigurasi, elemen DOM, deteksi server
 js/ornaments.js     fungsi gambar ornamen
 js/themes.js        11 desain strip (tata letak + ornamen)
@@ -27,6 +28,7 @@ js/share.js         QR, unggah hasil, halaman hasil, unduh
 js/effects.js       lampu, judul, awan, bintang jatuh
 js/cats.js          kucing: aktivitas, berantem, klik, seret
 js/zoom.js          tombol perkecil/perbesar tampilan
+js/fullscreen.js    kamera layar penuh + pengaturan efek & strip
 js/main.js          penghubung & inisialisasi
 js/vendor/qrcode.js qrcode-generator 1.4.4 (MIT)
 server.py           server lokal
@@ -60,3 +62,9 @@ Tambahkan satu objek di array `T` pada `js/themes.js`: `W`, `H`, `S` (posisi fot
 
 ## Strip 1/2
 Desain "Kucing 1/2" membagi 4 foto menjadi dua setengah strip (foto 1-2 dan foto 3-4), masing-masing berhias kucing dan bisa diunduh terpisah ("Strip 1/2" dan "Strip 2/2").
+
+## Layar penuh kamera
+- Tombol di pojok kanan atas kamera membuka layar penuh (di browser yang tidak mendukung, dipakai mode layar penuh buatan).
+- Di layar penuh ada tombol Mulai foto, Ulangi, Efek & strip, dan Keluar. Spasi = mulai foto, Esc = keluar.
+- "Efek & strip": pilih efek foto (Normal, Hitam putih, Sepia, Cerah, Vintage, Dingin, Hangat), tampilkan/sembunyikan strip di layar,
+  atur posisi (kiri/kanan) dan ukurannya, serta ganti desain strip. Pilihan ikut tersinkron dengan halaman utama.

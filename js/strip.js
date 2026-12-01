@@ -30,25 +30,24 @@ function renderStrip(){
   hint.textContent=n>=4?'Selesai! Scan QR di bawah untuk mengambil hasil.':`Foto ${n} dari 4.`;
   refreshOut();
   if(window.Cats)Cats.snap();
+  if(window.FS)FS.draw();
 }
 function addShot(url){const im=new Image();im.onload=renderStrip;im.src=url;shots.push(im);cv.classList.remove("pop");void cv.offsetWidth;cv.classList.add("pop")}
 const thumbCv=[];
 function paintThumbs(){thumbCv.forEach(([c,t])=>{const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.scale(c.width/t.W,c.width/t.W);drawStrip(x,t,[],'none')})}
-function buildChips(){
-  const f=$('filters');
+function setFilter(i){filter=FILTERS[i][1];video.style.filter=filter;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===i));renderStrip()}
+function setTheme(i){theme=T[i];document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===i));renderStrip()}
+function buildOptions(fEl,tEl){
   FILTERS.forEach(([n,v],i)=>{
-    const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',i===0);
-    b.onclick=()=>{filter=v;video.style.filter=v;[...f.children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderStrip()};
-    f.appendChild(b);
+    const b=document.createElement('button');b.className='chip';b.textContent=n;b.dataset.f=i;b.setAttribute('aria-pressed',filter===v);
+    b.onclick=()=>setFilter(i);fEl.appendChild(b);
   });
-  const th=$('thumbs');
   T.forEach((t,i)=>{
-    const b=document.createElement('button');b.className='th';b.setAttribute('aria-pressed',i===0);b.setAttribute('aria-label','Strip '+t.n);
+    const b=document.createElement('button');b.className='th';b.dataset.t=i;b.setAttribute('aria-pressed',theme===t);b.setAttribute('aria-label','Strip '+t.n);
     const c=document.createElement('canvas');c.width=130;c.height=Math.round(130*t.H/t.W);thumbCv.push([c,t]);
     const l=document.createElement('span');l.textContent=t.n;
-    b.append(c,l);
-    b.onclick=()=>{theme=t;[...th.children].forEach(y=>y.setAttribute('aria-pressed',y===b));renderStrip()};
-    th.appendChild(b);
+    b.append(c,l);b.onclick=()=>setTheme(i);tEl.appendChild(b);
   });
   paintThumbs();
 }
+function buildChips(){buildOptions($('filters'),$('thumbs'))}

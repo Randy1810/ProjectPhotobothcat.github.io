@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/cats.css">
 <link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/fullscreen.css">
 </head>
 <body>
 <div class="drape l"></div><div class="drape r"></div><div id="fl" aria-hidden="true"></div>
@@ -20,6 +21,20 @@
         <div class="rec" aria-hidden="true">Live</div><div class="msg" id="msg">Mengaktifkan kamera…</div>
         <div class="overlay" id="count" aria-live="assertive"></div>
         <div class="flash" id="flash"></div>
+        <button class="fsbtn" id="fsBtn" aria-label="Layar penuh" title="Layar penuh"><svg class="ic-e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="ic-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+        <canvas class="fsstrip right" id="fsStrip" hidden></canvas>
+        <div class="fsui">
+          <aside class="fspanel" id="fsPanel" hidden>
+            <h3>Efek foto</h3><div class="row" id="fsFilters"></div>
+            <h3>Strip di layar</h3>
+            <label><input type="checkbox" id="fsShow" checked> Tampilkan strip</label>
+            <div class="row" style="margin:10px 0"><button class="chip" data-side="left" aria-pressed="false">Kiri</button><button class="chip" data-side="right" aria-pressed="true">Kanan</button></div>
+            <label>Ukuran <input type="range" id="fsSize" min="20" max="75" value="45" aria-label="Ukuran strip"></label>
+            <h3>Desain strip</h3><div class="thumbs" id="fsThumbs"></div>
+          </aside>
+          <div class="fshint">Spasi = mulai foto · Esc = keluar</div>
+          <div class="fsbar"><button class="primary" id="fsShoot" disabled>Mulai foto</button><button id="fsReset">Ulangi</button><button id="fsSet">Efek &amp; strip</button><button id="fsExit">Keluar</button></div>
+        </div>
       </div>
       <div class="controls">
         <button class="primary" id="start" disabled>Mulai foto</button>
@@ -50,6 +65,7 @@
 <script src="js/effects.js"></script>
 <script src="js/cats.js"></script>
 <script src="js/zoom.js"></script>
+<script src="js/fullscreen.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
